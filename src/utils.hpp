@@ -32,7 +32,16 @@ inline void assertTrue(int expr, const char *msg, const char *file, int line) {
             exit(EXIT_FAILURE);                                                 \
         }                                                                       \
     } while (0)
-
+#define INFINI_CHECK(API)                                                         \
+    do {                                                                        \
+        auto api_result_ = (API);                                               \
+        if (api_result_ != INFINI_STATUS_SUCCESS) {                             \
+            std::cerr << "Error Code " << api_result_ << " in `" << #API << "`" \
+                      << " from " << __func__                                   \
+                      << " at " << __FILE__ << ":" << __LINE__ << std::endl;    \
+            exit(EXIT_FAILURE);                                                 \
+        }                                                                       \
+    } while (0)
 inline float f16_to_f32(uint16_t h) {
     uint32_t sign = (h & 0x8000) << 16;  // Extract the sign bit
     int32_t exponent = (h >> 10) & 0x1F; // Extract the exponent
